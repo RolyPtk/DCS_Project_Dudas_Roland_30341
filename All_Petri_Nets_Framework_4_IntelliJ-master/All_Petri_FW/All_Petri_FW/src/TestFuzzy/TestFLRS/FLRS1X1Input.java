@@ -7,7 +7,7 @@ import java.nio.file.Files;
 
 public class FLRS1X1Input {
 	public static void main(String[] args) throws InterruptedException, IOException {
-		File file = new File("D:\\PetriInputData\\test3.txt");
+		File file = new File("/home/rolandinio/Documents/DCS-project/DCS_Project_Dudas_Roland_30341/All_Petri_Nets_Framework_4_IntelliJ-master/fuzzy_test.txt");
 		Files.deleteIfExists(file.toPath());
 		FileWriter fw = new FileWriter(file.getPath());
 		Float f = -1f;
