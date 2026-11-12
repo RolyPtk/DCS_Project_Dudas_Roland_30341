@@ -23,23 +23,25 @@ public class Inversor {
 	PetriNet pn = new PetriNet();
 	pn.PetriNetName = "Inversor";
 	pn.NetworkPort = 1081;
-	
-	FLRS flrs2x2 = new FLRS(new FV(FZ.PL, FZ.PL), new FV(FZ.PL, FZ.PM), new FV(FZ.PL, FZ.ZR), new FV(FZ.PL, FZ.NM),new FV(FZ.PL, FZ.NL), 
-							new FV(FZ.PM, FZ.PL), new FV(FZ.PM, FZ.PM), new FV(FZ.PM, FZ.ZR), new FV(FZ.PM, FZ.NM),new FV(FZ.PM, FZ.NL), 
-							new FV(FZ.ZR, FZ.PL), new FV(FZ.ZR, FZ.PM), new FV(FZ.ZR, FZ.ZR), new FV(FZ.ZR, FZ.NM),new FV(FZ.ZR, FZ.NL), 
-							new FV(FZ.NM, FZ.PL), new FV(FZ.NM, FZ.PM), new FV(FZ.NM, FZ.ZR), new FV(FZ.NM, FZ.NM),new FV(FZ.NM, FZ.NL),
-							new FV(FZ.NL, FZ.PL), new FV(FZ.NL, FZ.PM), new FV(FZ.NL, FZ.ZR), new FV(FZ.NL, FZ.NM),new FV(FZ.NL, FZ.NL));
+
+		FLRS flrs2x2 = new FLRS(
+				new FV(FZ.NL, FZ.ZR), new FV(FZ.NL, FZ.NM), new FV(FZ.NL, FZ.NL), new FV(FZ.NM, FZ.NL), new FV(FZ.ZR, FZ.NL),
+				new FV(FZ.NL, FZ.PM), new FV(FZ.NL, FZ.ZR), new FV(FZ.NM, FZ.NM), new FV(FZ.ZR, FZ.NL), new FV(FZ.PM, FZ.NL),
+				new FV(FZ.NL, FZ.PL), new FV(FZ.NM, FZ.PM), new FV(FZ.ZR, FZ.ZR), new FV(FZ.PM, FZ.NM), new FV(FZ.PL, FZ.NL),
+				new FV(FZ.NM, FZ.PL), new FV(FZ.ZR, FZ.PL), new FV(FZ.PM, FZ.PM), new FV(FZ.PL, FZ.ZR), new FV(FZ.PL, FZ.NM),
+				new FV(FZ.ZR, FZ.PL), new FV(FZ.PM, FZ.PL), new FV(FZ.PL, FZ.PL), new FV(FZ.PL, FZ.PM), new FV(FZ.PL, FZ.ZR)
+		);
 
 	flrs2x2.Print();
 	
 	DataFuzzy p1 = new DataFuzzy();
 	p1.SetName("P1");
-	p1.SetValue(new Fuzzy(0.1F));
+	p1.SetValue(new Fuzzy(0.2F));
 	pn.PlaceList.add(p1);
 
 	DataFuzzy p2 = new DataFuzzy();
 	p2.SetName("P2");
-	p2.SetValue(new Fuzzy(0.2F));
+	p2.SetValue(new Fuzzy(0.3F));
 	pn.PlaceList.add(p2);
 
 	DataFuzzy p3 = new DataFuzzy();

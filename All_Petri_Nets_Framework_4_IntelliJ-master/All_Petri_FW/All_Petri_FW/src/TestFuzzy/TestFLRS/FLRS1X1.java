@@ -23,7 +23,7 @@ public class FLRS1X1 {
 	
 	public static void main (String [] args) throws FileNotFoundException {
 		
-		FLRS flrs1x1 = new FLRS(new FV(FZ.NL), new FV(FZ.NL), new FV(FZ.NL), new FV(FZ.PM),new FV(FZ.PL));
+		FLRS flrs1x1 = new FLRS(new FV(FZ.NL), new FV(FZ.NM), new FV(FZ.ZR), new FV(FZ.PM),new FV(FZ.PL));
 
 		flrs1x1.Print();
 		
@@ -31,7 +31,7 @@ public class FLRS1X1 {
 		pn.PetriNetName = "Main Petri";
 		pn.NetworkPort = 1081;
 
-		pn.SetInputFile("/home/rolandinio/Documents/DCS-project/DCS_Project_Dudas_Roland_30341/All_Petri_Nets_Framework_4_IntelliJ-master/fuzzy_test.txt");
+		pn.SetInputFile("fuzzy_test.txt");
 		DataFuzzy p1 = new DataFuzzy();
 		p1.SetName("P1");
 		//p1.SetValue(new Fuzzy(0.1F));

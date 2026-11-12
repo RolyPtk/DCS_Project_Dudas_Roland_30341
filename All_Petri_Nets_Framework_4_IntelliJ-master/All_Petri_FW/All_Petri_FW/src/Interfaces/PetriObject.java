@@ -13,6 +13,7 @@ public interface PetriObject {
 	public PetriObjectType GetType();
 
 	public Object GetValue();
+	public boolean equals(Object o);
 
 	public void SetValue(Object value);
 	

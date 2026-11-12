@@ -10,10 +10,13 @@ import DataObjects.DataTransfer;
 import DataOnly.TransferOperation;
 import Enumerations.TransitionCondition;
 import Enumerations.TransitionOperation;
+import DataObjects.DataFuzzy;
+import DataOnly.Fuzzy;
 
 public class Controller2F {
 
 	public static void main (String []args) {
+
 		PetriNet pn = new PetriNet();
 		pn.PetriNetName = "Controller";
 		pn.SetName("Controller");
@@ -24,23 +27,20 @@ public class Controller2F {
 		ini.SetName("ini");
 		ini.SetValue("red");
 		pn.ConstantPlaceList.add(ini);
-		
-		DataString red = new DataString();
-		//red.Printable = false;
+
+		DataFuzzy red = new DataFuzzy();
 		red.SetName("red");
-		red.SetValue("red");
+		red.SetValue(new Fuzzy(-1F));
 		pn.ConstantPlaceList.add(red);
-		
-		DataString green = new DataString();
-		//green.Printable = false;
+
+		DataFuzzy green = new DataFuzzy();
 		green.SetName("green");
-		green.SetValue("green");
+		green.SetValue(new Fuzzy(0F));
 		pn.ConstantPlaceList.add(green);
-		
-		DataString yellow = new DataString();
-		//yellow.Printable = false;
+
+		DataFuzzy yellow = new DataFuzzy();
 		yellow.SetName("yellow");
-		yellow.SetValue("yellow");
+		yellow.SetValue(new Fuzzy(1F));
 		pn.ConstantPlaceList.add(yellow);
 		
 		DataString p1 = new DataString();
@@ -66,22 +66,22 @@ public class Controller2F {
 		
 		DataTransfer p6 = new DataTransfer();
 		p6.SetName("OP1");
-		p6.Value = new TransferOperation("localhost", "1080" , "P_TL1");
+		p6.Value = new TransferOperation("localhost", "1091", "P_TL");
 		pn.PlaceList.add(p6);
 		
 		DataTransfer p7 = new DataTransfer();
 		p7.SetName("OP2");
-		p7.Value = new TransferOperation("localhost", "1080" , "P_TL2");
+		p7.Value = new TransferOperation("localhost", "1092", "P_TL");
 		pn.PlaceList.add(p7);
 		
 		DataTransfer p8 = new DataTransfer();
 		p8.SetName("OP3");
-		p8.Value = new TransferOperation("localhost", "1080" , "P_TL3");
+		p8.Value = new TransferOperation("localhost", "1093", "P_TL");
 		pn.PlaceList.add(p8);
 		
 		DataTransfer p9 = new DataTransfer();
 		p9.SetName("OP4");
-		p9.Value = new TransferOperation("localhost", "1080" , "P_TL4");
+		p9.Value = new TransferOperation("localhost", "1094", "P_TL");
 		pn.PlaceList.add(p9);
 		
 		
@@ -93,11 +93,11 @@ public class Controller2F {
 
 		GuardMapping grdiniT = new GuardMapping();
 		grdiniT.condition= iniTCt1;
-		
-		grdiniT.Activations.add(new Activation(iniT, "ini", TransitionOperation.SendOverNetwork, "OP1"));
-		grdiniT.Activations.add(new Activation(iniT, "ini", TransitionOperation.SendOverNetwork, "OP2"));
-		grdiniT.Activations.add(new Activation(iniT, "ini", TransitionOperation.SendOverNetwork, "OP3"));
-		grdiniT.Activations.add(new Activation(iniT, "ini", TransitionOperation.SendOverNetwork, "OP4"));
+
+		grdiniT.Activations.add(new Activation(iniT, "red", TransitionOperation.SendOverNetwork, "OP1"));
+		grdiniT.Activations.add(new Activation(iniT, "red", TransitionOperation.SendOverNetwork, "OP2"));
+		grdiniT.Activations.add(new Activation(iniT, "red", TransitionOperation.SendOverNetwork, "OP3"));
+		grdiniT.Activations.add(new Activation(iniT, "red", TransitionOperation.SendOverNetwork, "OP4"));
 		grdiniT.Activations.add(new Activation(iniT, "", TransitionOperation.MakeNull, "ini"));
 		
 		iniT.GuardMappingList.add(grdiniT);
