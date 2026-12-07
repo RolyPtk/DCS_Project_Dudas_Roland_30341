@@ -1,4 +1,4 @@
-package DCS_UVS;
+package DCS_OETPN_UVS;
 
 import Components.Activation;
 import Components.Condition;
@@ -28,7 +28,7 @@ public class Lanes_Intersection {
 		pn.ConstantPlaceList.add(green);
 
 		// -------------------------------------------------------------------
-		// -------------------------------lane1.txt--------------------------------
+		// -------------------------------Lane1--------------------------------
 		// --------------------------------------------------------------------
 
 		DataCar p1 = new DataCar();

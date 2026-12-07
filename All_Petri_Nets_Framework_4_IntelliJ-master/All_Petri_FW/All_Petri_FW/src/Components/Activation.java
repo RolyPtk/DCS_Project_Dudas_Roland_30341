@@ -227,8 +227,7 @@ public class Activation implements Serializable {
 		}
 		// -------------------------------------------------------------
 		if (temp instanceof DataFuzzy) {
-			result = new DataFuzzy();
-			result.SetValue(((DataFuzzy) temp).Value.clone());
+			result = (PetriObject) ((DataFuzzy) temp).clone();
 		}
 
 		if (result == null) {
@@ -942,44 +941,37 @@ public class Activation implements Serializable {
 		Parent.Parent.PlaceList.set(outputIndex, result);
 	}
 
-	public void Prod_Fuzzy() {
+	private void Prod_Fuzzy() throws CloneNotSupportedException {
 		Integer outputIndex = util.GetIndexByName(OutputPlaceName, Parent.Parent.PlaceList);
-		if (outputIndex == -1)
-			return;
-
 		DataFuzzy result = null;
 
-		for (PlaceNameWithWeight item : InputPlaceNamesWithWeight) {
-			DataFuzzy temp = null;
-			Integer inputIndex = util.GetIndexByName(item.PlaceName, Parent.Parent.PlaceList);
-			if (inputIndex > -1) {
-				temp = (DataFuzzy) Parent.Parent.PlaceList.get(inputIndex);
+		for (PlaceNameWithWeight placeName : InputPlaceNamesWithWeight) {
+			PetriObject temp;
+			Integer inputIndex = util.GetIndexByName(placeName.PlaceName, Parent.TempMarking);
+			if (inputIndex == -1) {
+				temp = util.GetFromListByName(placeName.PlaceName, Parent.Parent.ConstantPlaceList);
 			} else {
-				inputIndex = util.GetIndexByName(item.PlaceName, Parent.Parent.ConstantPlaceList);
-				if (inputIndex > -1) {
-					temp = (DataFuzzy) Parent.Parent.ConstantPlaceList.get(inputIndex);
-				}
+				temp = Parent.TempMarking.get(inputIndex);
 			}
 
-			if (temp == null || temp.Value == null)
+			if (temp == null) {
 				continue;
-
-			if (result == null) {
-				try {
-					result = (DataFuzzy) temp.clone();
-					result.Value.Value = temp.Value.Value * item.Weight;
-				} catch (CloneNotSupportedException e) {
-					e.printStackTrace();
-				}
-			} else {
-				result.Value.Value = result.Value.Value * temp.Value.Value * item.Weight;
 			}
-		}
 
-		if (result == null)
-			return;
-		result.Printable = true;
-		result.Value.GenerateFuzzyToken(result.Value.Value);
+			if (temp instanceof DataFuzzy) {
+				DataFuzzy cuurentObj = (DataFuzzy) temp;
+				cuurentObj.Value.GenerateFuzzyToken(placeName.Weight * cuurentObj.Value.Value);
+
+				if (result == null) {
+					result = new DataFuzzy();
+					result.SetValue(new Fuzzy(placeName.Weight * cuurentObj.Value.Value));
+				} else {
+					result.Value.Value *= placeName.Weight * cuurentObj.Value.Value;
+				}
+				this.Parent.Parent.LogThis(cuurentObj.toString());
+			}
+
+		}
 		result.SetName(OutputPlaceName);
 		Parent.Parent.PlaceList.set(outputIndex, result);
 	}

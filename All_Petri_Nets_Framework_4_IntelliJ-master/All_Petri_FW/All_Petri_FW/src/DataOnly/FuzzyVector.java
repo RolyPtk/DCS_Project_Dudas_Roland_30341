@@ -11,7 +11,21 @@ import Enumerations.FZ;
 public class FuzzyVector implements Serializable {
 	public ArrayList<FuzzyVectorValue> Values = new ArrayList<FuzzyVectorValue>();
 
-	public FuzzyVector(Float NL, Float NM, Float ZR, Float PM, Float PL) {
+    @Override
+    public boolean equals(Object o) {
+
+        if (!(o instanceof FuzzyVector))
+            return false;
+
+        FuzzyVector Temp = ((FuzzyVector) o);
+
+        if (!Temp.toString().equals( this.toString()))
+            return false;
+
+        return true;
+    }
+
+    public FuzzyVector(Float NL, Float NM, Float ZR, Float PM, Float PL) {
 		Values.add(new FuzzyVectorValue(FZ.NL, NL));
 		Values.add(new FuzzyVectorValue(FZ.NM, NM));
 		Values.add(new FuzzyVectorValue(FZ.ZR, ZR));
@@ -151,20 +165,5 @@ public class FuzzyVector implements Serializable {
 			val.Value = 1f;
 			return;
 		}
-	}
-
-
-	@Override
-	public boolean equals(Object o) {
-
-		if (!(o instanceof FuzzyVector))
-			return false;
-
-		FuzzyVector Temp = ((FuzzyVector) o);
-
-		if (!Temp.toString().equals( this.toString()))
-			return false;
-
-		return true;
 	}
 }

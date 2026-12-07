@@ -1,4 +1,4 @@
-package DCS_UVS;
+package DCS_OETPN_UVS;
 
 import Components.Activation;
 import Components.Condition;
@@ -15,15 +15,15 @@ import Enumerations.TransitionOperation;
 
 public class Lane {
 	public static void main(String[] args) {
-
+		
 		//--------------------------------------------------------------------
-		//-------------------------------lane1.txt--------------------------------
+		//-------------------------------Lane1--------------------------------
 		//--------------------------------------------------------------------
-
+		
 		PetriNet pn = new PetriNet();
 		pn.PetriNetName = "Main Petri";
 		pn.NetworkPort = 1080;
-
+		
 		DataCar p1 = new DataCar();
 		p1.SetName("P_a1");
 		pn.PlaceList.add(p1);
@@ -46,13 +46,13 @@ public class Lane {
 		full.SetValue("full");
 		pn.ConstantPlaceList.add(full);
 
-
+		
 		DataString green= new DataString();
 		green.SetName("green");
 		green.SetValue("green");
 		green.Printable= false;
 		pn.ConstantPlaceList.add(green);
-
+		
 		// T1 ------------------------------------------------
 		PetriTransition t1 = new PetriTransition(pn);
 		t1.TransitionName = "T_u1";
@@ -67,7 +67,7 @@ public class Lane {
 		grdT1.condition= T1Ct1;
 		grdT1.Activations.add(new Activation(t1, "P_a1", TransitionOperation.AddElement, "P_x1"));
 		t1.GuardMappingList.add(grdT1);
-
+		
 		t1.Delay = 0;
 		pn.Transitions.add(t1);
 
@@ -77,7 +77,7 @@ public class Lane {
 		t2.InputPlaceName.add("P_x1");
 		t2.InputPlaceName.add("P_TL1");
 
-
+		
 		Condition T2Ct1 = new Condition(t2, "P_TL1", TransitionCondition.Equal,"green");
 		Condition T2Ct2 = new Condition(t2, "P_x1", TransitionCondition.HaveCar);
 		T2Ct1.SetNextCondition(LogicConnector.AND, T2Ct2);
@@ -86,14 +86,14 @@ public class Lane {
 		grdT2.condition= T2Ct1;
 		grdT2.Activations.add(new Activation(t2, "P_x1", TransitionOperation.PopElementWithoutTarget, "P_b1"));
 		grdT2.Activations.add(new Activation(t2, "P_TL1", TransitionOperation.Move, "P_TL1"));
-
+		
 		t2.GuardMappingList.add(grdT2);
-
+		
 		t2.Delay = 1;
 		pn.Transitions.add(t2);
-
-
-
+		
+		
+		
 		//-------------------------------------------------------------------------------------
 		//----------------------------PN Start-------------------------------------------------
 		//-------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ public class Lane {
 		System.out.println("Lane started \n ------------------------------");
 		pn.Delay = 2000;
 		//pn.Start();
-
+		
 		PetriNetWindow frame = new PetriNetWindow(false);
 		frame.petriNet = pn;
 		frame.setVisible(true);

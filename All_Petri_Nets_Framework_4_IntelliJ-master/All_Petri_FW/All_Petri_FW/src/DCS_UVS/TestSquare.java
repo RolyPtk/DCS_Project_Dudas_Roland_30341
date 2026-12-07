@@ -1,11 +1,6 @@
 package DCS_UVS;
 
-import Components.Activation;
-import Components.Condition;
-import Components.GuardMapping;
-import Components.PetriNet;
-import Components.PetriNetWindow;
-import Components.PetriTransition;
+import Components.*;
 import DataObjects.DataCar;
 import DataObjects.DataCarQueue;
 import Enumerations.LogicConnector;
