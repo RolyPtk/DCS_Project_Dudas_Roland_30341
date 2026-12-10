@@ -60,6 +60,12 @@ public class EntranceLanes {
         Lane.SetName("Lane");
         pn.PlaceList.add(Lane);
 
+        //send flow to supervisor
+        DataTransfer sendSupervisor = new DataTransfer();
+        sendSupervisor.SetName("Supervisor");
+        sendSupervisor.Value = new TransferOperation("localhost","1089","f" + lane);
+        pn.PlaceList.add(sendSupervisor);
+
         DataTransfer P_out = new DataTransfer();
         P_out.SetName("P_out");
         P_out.Value = new TransferOperation("localhost","1080","P_i" + lane);
@@ -101,6 +107,7 @@ public class EntranceLanes {
         output.add("Lane");
 
         g_send.Activations.add(new Activation(t_send, flrsMove, input_t_send, TransitionOperation.FLRS, output));
+        g_send.Activations.add(new Activation(t_send,"P_l",TransitionOperation.SendOverNetwork, "Supervisor"));
         t_send.GuardMappingList.add(g_send);
         t_send.Delay = 0;
         pn.Transitions.add(t_send);
